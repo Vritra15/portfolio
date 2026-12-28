@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saurabh Pandey, AI and machine learning</title>
+<meta name="description" content="Saurabh Pandey is a final-year computer engineering student in Navi Mumbai who builds AI that sees, reads and speaks. SAP certified in Generative AI and ABAP Cloud.">
+<meta property="og:title" content="Saurabh Pandey, AI and machine learning">
+<meta property="og:description" content="A sketched Kalyan street that colours itself in and names what it sees.">
+<meta name="theme-color" content="#2b2f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b2f3a'/%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' fill='none' stroke='%23b9d4ff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mukta@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mukta@5/latin-600.css">
+<style>
+:root{--ink:#2b2f3a;--soft:#5a6072;--red:#6d3fc9;--box:#b9d4ff;--mark:#2f6fe0;--felt:#3a2568;--onfelt:#ffffff;--onfelt2:#cfc3ec;--bar:#7d68b8;--pale:#f2f0fa;--paper:#ffffff;--line:#dcdce8;--foot:#2355b5;--hero:#2b2f3a;--onhero:#ffffff;--herohi:rgba(255,255,255,.14);--sheet:#fcfcff;--pencil:#4d5366;--bug:#2f6fe0;--bug2:#b9d4ff;--bug3:#7a4fd6;--sky:#dfe6fa;--far:#b7bfd6;--b1:#cbbdf0;--b1d:#8a6fd0;--b2:#f1f0fa;--b2d:#8d95ad;--b3:#a9c6f8;--b3d:#5a86d8;--b4:#d9cdf6;--b4d:#7a5cc4;--win:#4d5366;--balc:#6d3fc9;--awn:#6d3fc9;--pave:#eceef6;--kerb:#a7acbf;--road:#474c5c;--bus:#2f6fe0;--busd:#1f4a9e;--glass:#e6f0ff;--dark:#2b2f3a;--shirt:#4b87ee;--wire:#5a6072;--um:#7a4fd6;--um2:#b59af0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.6 Mukta,system-ui,sans-serif}
+h1,h2,h3,.name{font-family:"Baloo 2",Mukta,system-ui,sans-serif;font-weight:700;letter-spacing:-.015em;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+button{font:600 1.0625rem/1 Mukta,system-ui,sans-serif;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 14px;z-index:9}
+
+/* street */
+.hero{background:var(--hero);color:var(--onhero)}
+.hero .btn{border-color:currentColor}.hero .btn.main{background:var(--onhero);color:var(--hero)}.hero .btn:hover{background:var(--herohi)}.hero .btn.main:hover{background:var(--onhero);opacity:.88}
+.top :focus-visible,.intro :focus-visible{outline-color:var(--onhero)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:20px}
+.name{font-size:1.375rem;text-decoration:none}
+.top nav{display:flex;gap:28px;font-weight:600}
+.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 64px;align-items:end;padding-top:clamp(28px,4.5vh,52px);padding-bottom:26px}
+h1{font-size:clamp(2.6rem,5.7vw,5rem);line-height:.98}
+.intro p{font-size:1.1875rem;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{border:2px solid var(--ink);background:none;padding:13px 20px;border-radius:8px;text-decoration:none;font-weight:600;line-height:1;display:inline-block}
+.btn:hover{background:rgba(34,26,77,.1)}
+.btn.main{background:var(--ink);color:#fff}.btn.main:hover{background:var(--soft)}
+.street{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.street::-webkit-scrollbar{display:none}
+.street svg{display:block;width:100%;min-width:1080px;height:auto;touch-action:pan-x pan-y;cursor:crosshair}
+.street .sheet{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.sketch *{fill:var(--sheet);stroke:var(--pencil);stroke-width:2.6;stroke-linecap:round}
+.sketch [fill=none],.sketch g[stroke]>path{fill:none}
+.sketch>rect:first-child{stroke:none}
+.sketch text{stroke-width:1.6}
+.street #svg{position:relative}
+.hit{fill:transparent;outline:none}
+.det rect{fill:none;stroke:var(--mark);stroke-width:4}
+.det .tab{fill:var(--box);stroke:none}
+.det text{font:600 21px Mukta,sans-serif;fill:var(--ink)}
+.det{opacity:0;pointer-events:none}.det.on{opacity:.8}.det.now{opacity:1}.det.now rect:first-child{stroke-width:7}
+.det.none rect{stroke:var(--ink);stroke-dasharray:10 7}.det.none .tab{fill:#ffd21f;stroke-dasharray:none}
+.say{position:sticky;bottom:0;z-index:2;background:var(--ink);color:#fff}
+.say .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;padding-top:12px;padding-bottom:12px}
+#line{font:700 clamp(1.25rem,2.2vw,1.75rem)/1.2 "Baloo 2",sans-serif;max-width:none}
+#count{white-space:nowrap;color:var(--onfelt2)}
+
+section{padding:clamp(72px,10vw,128px) 0}
+h2{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.04;max-width:18ch}
+.lead{font-size:1.25rem;margin-top:22px}
+.stack{color:var(--soft);margin-top:14px}
+
+.app{display:grid;grid-template-columns:1fr 1fr;gap:56px 80px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;padding:22px 0;border-top:2px solid var(--ink)}
+.steps li:last-child{border-bottom:2px solid var(--ink)}
+.steps li:before{content:counter(s);font:700 2rem/1 "Baloo 2",sans-serif;color:var(--red)}
+h3{font-size:1.375rem;line-height:1.2}
+
+/* museum */
+.felt{background:var(--felt);color:var(--onfelt)}
+.felt .stack{color:var(--onfelt2)}
+.felt :focus-visible{outline-color:var(--box)}
+.mus{display:grid;grid-template-columns:minmax(300px,480px) 1fr;gap:56px 80px;align-items:start}
+.mus>*{min-width:0}
+.tray{margin:0}
+.tray svg{display:block;width:100%;height:auto}
+.tile{fill:var(--felt);fill-opacity:.62;stroke:#f3eedd;stroke-opacity:.35;stroke-width:1}
+.tile.seen{fill-opacity:0}
+.tile.at{fill-opacity:0;stroke:var(--box);stroke-opacity:1;stroke-width:5}
+.out{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:18px 0 0;font-size:1.1875rem}
+.out dt{color:var(--onfelt2)}.out dd{margin:0;font-weight:600;min-height:1.6em}
+.felt .btn{border-color:var(--box);background:var(--box);color:var(--ink);margin-top:16px}.felt .btn:hover{background:#fff}
+figcaption{color:var(--onfelt2);font-size:1rem;margin-top:14px}
+.err{margin:44px 0 0;padding:0;list-style:none}
+.err li{display:grid;grid-template-columns:5.5rem 1fr;gap:16px;align-items:center;margin-top:12px}
+.err b{font:700 1.5rem/1 "Baloo 2",sans-serif}
+.err span{display:block;height:34px;background:var(--bar);border-radius:0 4px 4px 0}
+.err li:last-child span{background:var(--box)}
+.err+p{margin-top:18px;color:var(--onfelt)}
+
+.certs{list-style:none;padding:0;margin:44px 0 0}
+.certs li{display:grid;grid-template-columns:1fr auto;gap:4px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.certs li.big{padding:26px 0;border-top:2px solid var(--ink)}
+.certs .big h3{font-size:clamp(1.5rem,2.6vw,2.125rem)}
+.certs p{color:var(--soft)}
+.certs time,.certs .when{color:var(--soft);text-align:right}
+.pale{background:var(--pale)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px 80px}
+.two h2{font-size:clamp(1.75rem,3vw,2.5rem);margin-bottom:22px}
+.two h3+p,.two p+p{margin-top:8px}
+.when{color:var(--soft)}
+.sk{margin:0;display:grid;gap:18px}
+.sk dt{font-weight:600}.sk dd{margin:0;color:var(--soft)}
+.pad{display:grid;grid-template-columns:1fr 1.25fr;gap:40px 80px;align-items:center}
+#paper{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;border:3px solid var(--ink);border-radius:10px 14px 9px 16px;background:var(--sheet)}
+.pens{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+.pen{border:2px solid transparent;background:none;border-radius:8px;padding:11px 14px 11px 10px;font-weight:600;display:flex;gap:9px;align-items:center}
+.pen:before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c)}
+.pen[aria-pressed=true]{border-color:var(--ink)}
+footer{background:var(--foot);color:#fff;padding:clamp(72px,9vw,120px) 0 48px}
+footer h2{max-width:20ch}
+footer .btn{border-color:#fff}footer .btn.main{background:#fff;color:var(--foot)}footer .btn.main:hover{background:var(--pale)}
+footer .btn:hover{background:rgba(255,255,255,.14)}
+footer :focus-visible{outline-color:#fff}
+footer .acts{margin-top:30px}
+@media(max-width:860px){
+ .intro,.app,.mus,.two,.pad{grid-template-columns:minmax(0,1fr)}
+ .top nav{gap:18px}.top nav a:nth-child(3){display:none}
+ .street svg{min-width:1040px}
+ .certs li{grid-template-columns:1fr}.certs .when{text-align:left}
+ .say .wrap{min-height:92px}
+}
+@media(max-width:480px){.top nav a:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip the street scene</a>
+<header class="hero">
+  <div class="wrap top">
+    <a class="name" href="#">Saurabh Pandey</a>
+    <nav aria-label="Main"><a href="#app">Projects</a><a href="#certs">Certifications</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="wrap intro">
+    <h1>I build AI that sees, reads and speaks</h1>
+    <div>
+      <p>I'm Saurabh, a final-year computer engineering student in Navi Mumbai, majoring in AI. I draw too, so this street starts as a sketch. Point at things to colour them in and hear their names, the idea behind our Android app.</p>
+      <div class="acts"><button class="btn main" id="play" type="button">Play find it</button><button class="btn" id="scan" type="button">Scan the street</button><button class="btn" id="snd" type="button" aria-pressed="false">Turn voice on</button></div>
+    </div>
+  </div>
+  <div class="street" id="street">
+  <svg class="sheet" viewBox="0 60 1600 500" aria-hidden="true"><defs><filter id="rough" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs><rect y="60" width="1600" height="500" fill="var(--sheet)"/><g id="sketch" class="sketch" filter="url(#rough)"></g></svg>
+  <svg id="svg" viewBox="0 60 1600 500" role="group" aria-label="Drawing of a street in Kalyan with nine things to find">
+   <defs>
+    <g id="scene">
+     <rect width="1600" height="560" fill="var(--sky)"/>
+     <!-- far buildings -->
+     <g fill="var(--far)"><path d="M0 170h120v250H0zM300 110h150v310H300zM520 180h120v240H520zM900 90h130v330H900zM1180 150h170v270h-170zM1480 120h120v300h-120z"/></g>
+     <!-- near buildings -->
+     <path d="M130 130h190v290H130z" fill="var(--b1)"/><path d="M130 118h190v16H130z" fill="var(--b1d)"/>
+     <path d="M560 90h250v330H560z" fill="var(--b2)"/><path d="M548 78h274v16H548z" fill="var(--b2d)"/>
+     <path d="M1010 150h210v270h-210z" fill="var(--b3)"/><path d="M1000 138h230v16h-230z" fill="var(--b3d)"/>
+     <path d="M1330 180h230v240h-230z" fill="var(--b4)"/><path d="M1320 168h250v16h-250z" fill="var(--b4d)"/>
+     <g fill="var(--win)">
+      <path d="M155 160h34v44h-34zM208 160h34v44h-34zM261 160h34v44h-34z"/>
+      <path d="M585 118h42v52h-42zM663 118h42v52h-42zM741 118h42v52h-42zM585 206h42v52h-42zM663 206h42v52h-42zM741 206h42v52h-42z"/>
+      <path d="M1036 178h38v48h-38zM1096 178h38v48h-38zM1156 178h38v48h-38zM1036 256h38v48h-38zM1156 256h38v48h-38z"/>
+      <path d="M1356 300h50v120h-50zM1490 300h46v50h-46z"/>
+     </g>
+     <g stroke="var(--balc)" stroke-width="4" fill="none"><path d="M578 182h56M656 182h56M734 182h56M578 270h56M656 270h56M734 270h56"/><path d="M590 170v12M606 170v12M622 170v12M668 170v12M684 170v12M700 170v12M746 170v12M762 170v12M778 170v12"/></g>
+     <!-- laundry and wires -->
+     <path d="M0 96Q160 150 320 104T820 92T1230 140T1600 110" fill="none" stroke="var(--wire)" stroke-width="2.5"/>
+     <g><path d="M745 270v32h18v-32z" fill="var(--bus)"/><path d="M767 270v26h16v-26z" fill="#fff"/><path d="M590 270v30h16v-30z" fill="var(--shirt)"/></g>
+     <!-- shop -->
+     <path d="M575 312h220v108H575z" fill="#7a4c33"/><path d="M590 340h190v80H590z" fill="#3d2a20"/>
+     <path d="M565 306h240l14 36H551z" fill="#fff"/><path d="M565 306h34l-10 36h-38zM633 306h34l-3 36h-38zM701 306h34l4 36h-38zM769 306h36l14 36h-38z" fill="var(--awn)"/>
+     <!-- station board -->
+     <path d="M1388 250v170M1532 250v170" stroke="#56606a" stroke-width="8"/>
+     <rect x="1366" y="196" width="188" height="70" rx="5" fill="#ffd21f" stroke="var(--dark)" stroke-width="5"/>
+     <text x="1460" y="246" text-anchor="middle" font-family="Baloo 2,Mukta,sans-serif" font-weight="700" font-size="42" fill="var(--dark)">KALYAN</text>
+     <!-- pavement, road -->
+     <path d="M0 418h1600v44H0z" fill="var(--pave)"/><path d="M0 456h1600v10H0z" fill="var(--kerb)"/>
+     <path d="M0 466h1600v94H0z" fill="var(--road)"/><path d="M40 520h110M260 520h110M480 520h110M700 520h110M920 520h110M1140 520h110M1360 520h110" stroke="#eef3f0" stroke-width="7"/>
+     <!-- traffic light -->
+     <path d="M92 216v220" stroke="var(--dark)" stroke-width="11"/><rect x="66" y="112" width="52" height="124" rx="10" fill="var(--dark)"/>
+     <circle cx="92" cy="138" r="14" fill="#6b2622"/><circle cx="92" cy="174" r="14" fill="#7a5c14"/><circle cx="92" cy="210" r="14" fill="#36d07f"/>
+     <!-- bus -->
+     <rect x="176" y="222" width="352" height="240" rx="20" fill="var(--bus)"/><path d="M176 372h352v18H176z" fill="var(--b2)"/>
+     <path d="M196 250h60v78h-60zM268 250h60v78h-60zM340 250h60v78h-60z" fill="var(--glass)"/><path d="M418 250h40v196h-40z" fill="var(--busd)"/><path d="M424 258h28v110h-28z" fill="var(--glass)"/><path d="M472 250h56v92h-56z" fill="var(--glass)"/>
+     <circle cx="226" cy="284" r="11" fill="#7a4c33"/><path d="M210 328q16-46 32 0z" fill="var(--awn)"/><circle cx="368" cy="284" r="11" fill="#5b3724"/><path d="M352 328q16-46 32 0z" fill="#e8a93b"/>
+     <rect x="516" y="404" width="14" height="20" rx="4" fill="#ffe9a6"/>
+     <g><circle cx="252" cy="462" r="35" fill="var(--dark)"/><circle cx="252" cy="462" r="15" fill="#a9b6b8"/><circle cx="456" cy="462" r="35" fill="var(--dark)"/><circle cx="456" cy="462" r="15" fill="#a9b6b8"/></g>
+     <!-- person -->
+     <path d="M646 392l-8 58M664 392l12 58" stroke="#2b3a55" stroke-width="16" stroke-linecap="round"/><path d="M628 452h20M668 452h20" stroke="var(--dark)" stroke-width="9" stroke-linecap="round"/>
+     <path d="M632 316q22-14 46 0l4 82h-54z" fill="var(--shirt)"/><path d="M672 328l22 22-12-30" stroke="#8a5a3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M636 328l-10 48" stroke="var(--shirt)" stroke-width="13" stroke-linecap="round"/>
+     <circle cx="655" cy="288" r="19" fill="#8a5a3c"/><path d="M635 286q2-24 22-24t19 20q-20-8-41 4z" fill="var(--dark)"/>
+     <!-- umbrella -->
+     <path d="M684 336V212" stroke="var(--dark)" stroke-width="5"/><path d="M604 246q10-66 80-66t80 66q-13-13-27 0-13-13-26 0-14-13-27 0-13-13-27 0-13-13-26 0-14-13-27 0z" fill="var(--awn)"/><path d="M684 180q-26 26-27 66 14-13 27 0 13-13 27 0-1-40-27-66z" fill="var(--um2)"/>
+     <!-- dog -->
+     <path d="M764 402q30-14 66 0v24h-66z" fill="#c58a4b"/><path d="M772 420v36M786 420v36M812 420v36M826 420v36" stroke="#c58a4b" stroke-width="10" stroke-linecap="round"/><path d="M766 406q-22-8-18-32" stroke="#c58a4b" stroke-width="8" stroke-linecap="round" fill="none"/>
+     <path d="M820 408l10-34 26-2 18 14-6 14-20 2-6 12z" fill="#c58a4b"/><path d="M832 376l-4-20 16 14z" fill="#8f5f2d"/><circle cx="852" cy="382" r="3" fill="var(--dark)"/><circle cx="873" cy="386" r="4" fill="var(--dark)"/>
+     <!-- auto-rickshaw -->
+     <path d="M908 380l14-78q4-16 22-16h108q20 0 28 20l24 76v72H908z" fill="var(--dark)"/><path d="M916 334l8-34q4-16 22-16h108q20 0 28 20l12 30z" fill="#ffc526"/>
+     <path d="M958 336h62v74h-62z" fill="var(--win)"/><path d="M1034 336h54l14 46h-68z" fill="var(--glass)"/><path d="M958 392h62v18h-62z" fill="var(--busd)"/><path d="M908 412h196v12H908z" fill="#ffc526"/><circle cx="1094" cy="400" r="9" fill="#ffe9a6"/>
+     <circle cx="944" cy="456" r="25" fill="var(--dark)"/><circle cx="944" cy="456" r="10" fill="#a9b6b8"/><circle cx="1078" cy="456" r="25" fill="var(--dark)"/><circle cx="1078" cy="456" r="10" fill="#a9b6b8"/>
+     <!-- cow -->
+     <path d="M1146 352q56-16 112 0l4 52h-112z" fill="#f7f3ea"/><path d="M1160 400v52M1178 400v52M1232 400v52M1250 400v52" stroke="#f7f3ea" stroke-width="13"/><path d="M1160 446v8M1178 446v8M1232 446v8M1250 446v8" stroke="#3b2a22" stroke-width="13"/>
+     <path d="M1168 350q24-6 32 14t-20 18-12-32zM1216 372q20-10 28 6t-14 20-14-26z" fill="#8a5a3c"/><path d="M1148 358q-14 20-8 52" stroke="#f7f3ea" stroke-width="6" fill="none"/><path d="M1134 408h12l-6 18z" fill="#3b2a22"/>
+     <path d="M1246 352l22-22 28 4 12 26-10 14-24-4-16 20z" fill="#f7f3ea"/><path d="M1292 352l16 8-8 14-14-4z" fill="#e3a99a"/><path d="M1272 332q-8-16 2-26M1290 334q6-14 0-24" stroke="#b59a6a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M1264 336l-18-4 12 14z" fill="#8a5a3c"/><circle cx="1286" cy="346" r="3.5" fill="var(--dark)"/>
+     <!-- plant -->
+     <path d="M1512 416h48l-7 40h-34z" fill="#b5562f"/><path d="M1536 416q-34-26-30-62 26 16 30 48 0-50 18-72 14 34-8 74 16-22 34-24-6 30-44 36z" fill="#2f7d4b"/>
+     <!-- motorcycle -->
+     <circle cx="1358" cy="486" r="32" fill="none" stroke="var(--dark)" stroke-width="11"/><circle cx="1478" cy="486" r="32" fill="none" stroke="var(--dark)" stroke-width="11"/><circle cx="1358" cy="486" r="7" fill="#a9b6b8"/><circle cx="1478" cy="486" r="7" fill="#a9b6b8"/>
+     <path d="M1358 486l34-40h50l36 40M1442 446l14-34" stroke="#39484c" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M1386 462h48v30h-48z" fill="#6f7f83"/><path d="M1392 430q24-20 56-6l6 22h-64z" fill="#2447a8"/><path d="M1330 432h66l-2 14h-54z" fill="var(--dark)"/><path d="M1438 402l24 8" stroke="var(--dark)" stroke-width="8" stroke-linecap="round"/><circle cx="1466" cy="424" r="11" fill="#ffe9a6"/>
+    </g>
+    <clipPath id="clip"><circle id="lens" cx="680" cy="320" r="150"/></clipPath>
+   </defs>
+   <g clip-path="url(#clip)"><use href="#scene"/></g>
+   <circle id="ring" cx="680" cy="320" r="150" fill="none" stroke="var(--mark)" stroke-width="5"/>
+   <g id="dets"></g>
+  </svg>
+  </div>
+  <div class="say"><div class="wrap"><p id="line" aria-live="polite">Person, straight ahead.</p><span id="count"></span></div></div>
+</header>
+
+<main>
+<section id="app"><div class="wrap app">
+  <div>
+    <h2>An Android app that describes what's ahead</h2>
+    <p class="lead">We built it in 2025 for people with visual impairments. It finds objects through the phone's camera and speaks their names, to help someone get around on their own.</p>
+    <p class="stack">Java, Kotlin, YOLO, SSD, TensorFlow Lite, Android text-to-speech</p>
+  </div>
+  <ol class="steps">
+    <li><div><h3>It looks</h3><p>YOLO and SSD models trained on COCO, a set of over 330,000 images covering 80 kinds of object.</p></div></li>
+    <li><div><h3>It decides on the phone</h3><p>TensorFlow Lite answers in under 100 milliseconds. Running on the device cut the app's reliance on the cloud by more than 60%.</p></div></li>
+    <li><div><h3>It says so</h3><p>Every object it knows has a spoken name, so nobody has to read a screen.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="felt" id="museum"><div class="wrap mus">
+  <figure class="tray">
+    <svg viewBox="0 0 490 490" role="img" aria-label="Drawing of a pinned beetle with a paper label, divided into a seven by seven grid">
+      <rect width="490" height="490" fill="#f3eedd"/>
+      <g stroke="#2a211b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M196 134l-52-24-22 14M190 176l-62 4-20 26M198 222l-52 38-6 30M294 134l52-24 22 14M300 176l62 4 20 26M292 222l52 38 6 30M230 72q-14-34-44-38M260 72q14-34 44-38"/></g>
+      <ellipse cx="245" cy="196" rx="62" ry="86" fill="var(--bug)"/><path d="M245 112v168" stroke="var(--felt)" stroke-width="5"/><path d="M208 150q-16 44 4 92M282 150q16 44-4 92" stroke="var(--bug2)" stroke-width="5" fill="none"/>
+      <path d="M194 128q51-46 102 0-6-44-51-44t-51 44z" fill="var(--bug3)"/><circle cx="245" cy="74" r="20" fill="#2a211b"/><circle cx="245" cy="140" r="7" fill="#d9dee0" stroke="#6f7f83" stroke-width="2"/>
+      <g transform="rotate(-1.5 245 410)"><rect x="96" y="352" width="298" height="122" fill="#fffdf4" stroke="#b9ae90" stroke-width="2"/><text x="118" y="397" font-family="Georgia,serif" font-style="italic" font-size="32" fill="#2a2f55">Navi Mumbai</text><text x="118" y="457" font-family="Georgia,serif" font-style="italic" font-size="32" fill="#2a2f55">July 2026</text></g>
+      <g id="tiles"></g>
+    </svg>
+    <dl class="out"><dt>Place</dt><dd id="oplace"></dd><dt>Date</dt><dd id="odate"></dd></dl>
+    <button class="btn" id="read" type="button">Read the label</button>
+    <figcaption>A drawing that explains the method. The model itself isn't running here.</figcaption>
+  </figure>
+  <div>
+    <h2>A model that reads museum labels</h2>
+    <p class="lead">Museum specimens often carry their date and place only on a small paper label. MuseumSCAT, a Kaggle challenge from the ECCV 2026 workshop on natural heritage, asked for models that copy both out and say how sure they are.</p>
+    <p class="lead">We built a vision-language model from scratch for it. An image encoder turns the photo into 49 pieces, and a Transformer decoder we wrote by hand looks across them and spells the answer one character at a time.</p>
+    <p class="stack">Python, PyTorch, ResNet18, EfficientNetV2-S</p>
+    <ul class="err" aria-label="AURC error score by version, lower is better">
+      <li><b>0.3282</b><span style="width:100%"></span></li>
+      <li><b>0.2845</b><span style="width:86.7%"></span></li>
+      <li><b>0.1824</b><span style="width:55.6%"></span></li>
+    </ul>
+    <p>Our error score (AURC, where lower is better) fell 44% from the first version. The gains came with a move from ResNet18 to EfficientNetV2-S and label smoothing. We also built the step that fills blanks, calibrates confidence and formats the submission.</p>
+  </div>
+</div></section>
+
+<section id="certs"><div class="wrap">
+  <h2>Certified by SAP, twice</h2>
+  <ul class="certs">
+    <li class="big"><div><h3><a href="https://www.credly.com/badges/d8c21a66-285d-4b17-8e5a-823929e563d8">SAP Generative AI Developer</a></h3><p>Prompt engineering, large language models and workflow orchestration</p></div><span class="when">December 2026</span></li>
+    <li class="big"><div><h3><a href="https://www.credly.com/badges/fa9b8ffe-4859-4bbb-8cc8-f50d6ab3edd2">SAP Back-End Developer, ABAP Cloud</a></h3><p>Building back-end applications in ABAP Cloud</p></div><span class="when">October 2026</span></li>
+    <li><div><h3>CS50P, Introduction to Programming with Python</h3><p>Harvard, verified certificate</p></div><span class="when">2025</span></li>
+    <li><div><h3>CS50x, Introduction to Computer Science</h3><p>Harvard, verified certificate</p></div><span class="when">2024</span></li>
+    <li><div><h3>Foundation course on Industry 4.0 technologies</h3><p>TechSaksham, a Microsoft and SAP initiative with Edunet Foundation and AICTE</p></div><span class="when">2024 to 2025</span></li>
+  </ul>
+</div></section>
+
+<section class="pale" id="skills"><div class="wrap two">
+  <div>
+    <h2>At college</h2>
+    <h3>B.Tech in Computer Engineering, majoring in AI</h3>
+    <p>Ramrao Adik Institute of Technology, D.Y. Patil Deemed to be University. CGPA 7.56 out of 10, based on results up to the 6th semester.</p>
+    <p class="when">July 2023 to May 2027</p>
+    <h3 style="margin-top:34px">Treasurer, Microsoft Student Ambassadors</h3>
+    <p>I ran the chapter's budget for more than five technical events and kept spending open to its 50+ student members.</p>
+    <p class="when">April 2025 to September 2026</p>
+  </div>
+  <div>
+    <h2>What I work with</h2>
+    <dl class="sk">
+      <div><dt>Languages</dt><dd>Python, Java, C, SQL</dd></div>
+      <div><dt>Machine learning</dt><dd>Deep learning, computer vision, object detection, NLP, reinforcement learning</dd></div>
+      <div><dt>Generative AI</dt><dd>Large language models, prompt engineering, prompt templates</dd></div>
+      <div><dt>Frameworks</dt><dd>PyTorch, TensorFlow, TensorFlow Lite, scikit-learn, NumPy, Pandas, Matplotlib, Android SDK</dd></div>
+      <div><dt>SAP</dt><dd>ABAP Cloud</dd></div>
+      <div><dt>Tools</dt><dd>Git, MongoDB, Power BI, Excel, Android Studio, REST APIs</dd></div>
+    </dl>
+  </div>
+</div></section>
+<section id="draw"><div class="wrap pad">
+  <div><h2>Off the clock, I draw and play games</h2><p class="lead">The page is yours. Pick a colour and leave a doodle.</p>
+  <div class="pens" role="group" aria-label="Pen colour"><button type="button" class="pen" style="--c:#2b2f3a" aria-pressed="true">Charcoal</button><button type="button" class="pen" style="--c:#2f6fe0" aria-pressed="false">Blue</button><button type="button" class="pen" style="--c:#6d3fc9" aria-pressed="false">Purple</button><button type="button" class="btn" id="wipe">Clear</button></div></div>
+  <canvas id="paper" width="1200" height="760" aria-label="Drawing area. Use a mouse, pen or finger."></canvas>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Hiring for AI, machine learning or SAP? Let's talk.</h2>
+  <p class="lead">I'm looking for internships and entry-level roles in Mumbai, Navi Mumbai or remote. I graduate in May 2027.</p>
+  <div class="acts"><a class="btn main" href="mailto:saurabhpandey6775@gmail.com">Email me</a><button class="btn" id="copy" type="button">Copy email address</button><a class="btn" href="https://www.linkedin.com/in/saurabh-pandey-3a1948252">LinkedIn</a><a class="btn" href="https://github.com/Vritra15">GitHub</a></div>
+</div></footer>
+
+<script>
+(() => {
+const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// name, x, y, width, height, optional sentence
+const things=[
+ ['Traffic light',58,104,68,336],['Bus',168,214,370,290],['Umbrella',596,172,176,86],['Person',616,262,84,200],
+ ['Dog',738,350,146,112],['Auto-rickshaw',898,276,216,212,'An auto-rickshaw. COCO has no name for this one.'],
+ ['Cow',1130,298,184,162],['Motorcycle',1318,392,200,136],['Potted plant',1500,322,88,140]
+].map(([name,x,y,w,h,line])=>({name,x,y,w,h,line,cx:x+w/2,cy:y+h/2,found:false}));
+const svg=$('svg'),clip=$('clip'),lens=$('lens'),ring=$('ring'),dets=$('dets'),street=$('street'),line=$('line');
+$('sketch').append(...[...$('scene').cloneNode(true).children]);
+let voice=false,now=null,raf=0,game=null,tick=0;
+const where=t=>t.cx<530?'on the left':t.cx>1070?'on the right':'straight ahead';
+const sentence=t=>t.line||`${t.name}, ${where(t)}.`;
+const say=s=>{if(voice&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-IN';speechSynthesis.speak(u)}};
+things.forEach(t=>{
+  const g=t.g=el('g',{class:'det'+(t.line?' none':'')},dets), label=t.line?'No match':t.name, w=label.length*10.2+22;
+  const tx=Math.min(t.x,1600-w-2);
+  el('rect',{x:t.x,y:t.y,width:t.w,height:t.h},g);
+  const tab=el('rect',{class:'tab',x:tx-2,y:t.y-32,width:w,height:32},g), txt=el('text',{x:tx+9,y:t.y-9},g);
+  txt.textContent=label;
+  document.fonts.ready.then(()=>{const l=txt.getComputedTextLength(),x=Math.min(t.x-2,1598-l-22);tab.setAttribute('x',x);tab.setAttribute('width',l+22);txt.setAttribute('x',x+11)});
+  const hit=el('rect',{class:'hit',x:t.x,y:t.y,width:t.w,height:t.h,tabindex:0,role:'button','aria-label':'Look at object '+(things.indexOf(t)+1)},svg);
+  hit.addEventListener('focus',()=>{if(hit.matches(':focus-visible')){stop();move(t.cx,t.cy);see(t)}});
+  hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(t.cx,t.cy);now=null;see(t);if(game)guess(t)}});
+  t.hit=hit;
+});
+function move(x,y){for(const c of[lens,ring]){c.setAttribute('cx',x);c.setAttribute('cy',y)}}
+function see(t,quiet){
+  if(t===now)return; now=t;
+  things.forEach(o=>o.g.classList.toggle('now',o===t));
+  if(!t)return;
+  if(!t.found){t.found=true;t.g.classList.add('on');el('rect',{x:t.x,y:t.y,width:t.w,height:t.h},clip);t.hit.setAttribute('aria-label',t.name)}
+  const n=things.filter(o=>o.found).length;
+  if(game)return;
+  $('count').textContent=`${n} of ${things.length} found`;
+  if(!quiet){line.textContent=sentence(t);say(sentence(t))}
+}
+function at(x,y){
+  const inside=things.filter(t=>x>t.x&&x<t.x+t.w&&y>t.y&&y<t.y+t.h).sort((a,b)=>a.w*a.h-b.w*b.h);
+  see(inside[0]||null);
+}
+function point(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());move(p.x,p.y);at(p.x,p.y)}
+svg.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){stop();point(e)}});
+svg.addEventListener('click',e=>{stop();now=null;point(e);if(game)guess(now)});
+// find it: nine targets against the clock, a wrong pick costs two seconds
+const clock=()=>((performance.now()-game.t0)/1000+game.pen).toFixed(1);
+const ask=()=>{const n=game.left[0].name.toLowerCase();line.textContent=`Find the ${n}`;say(`Find the ${n}`)};
+const hud=()=>{if(game)$('count').textContent=`${9-game.left.length} of 9, ${clock()} s`};
+function guess(t){
+  if(!t)return;
+  if(t!==game.left[0]){game.pen+=2;line.textContent=`That's the ${t.name.toLowerCase()}. Find the ${game.left[0].name.toLowerCase()}`;hud();return}
+  game.left.shift();if(game.left.length){ask();hud();return}
+  const s=+clock();let best=s;try{best=Math.min(s,+localStorage.getItem('best')||s);localStorage.setItem('best',best)}catch{}
+  quit();line.textContent=best<s?`All nine in ${s} seconds. Your best is ${best}.`:`All nine in ${s} seconds. That's your best yet.`;say(line.textContent);$('count').textContent='';
+}
+function quit(){clearInterval(tick);game=null;$('play').textContent='Play again'}
+$('play').onclick=()=>{
+  if(game){quit();line.textContent='Game stopped.';$('count').textContent='';return}
+  stop();things.forEach(t=>{t.found=false;t.g.classList.remove('on','now')});[...clip.querySelectorAll('rect')].forEach(x=>x.remove());now=null;
+  game={left:[...things].sort(()=>Math.random()-.5),t0:performance.now(),pen:0};tick=setInterval(hud,100);$('play').textContent='Stop the game';ask();
+};
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0;$('scan').textContent='Scan the street'}}
+function done(){line.textContent='Nine things found, and one of them has no name in the training set.';say(line.textContent)}
+$('scan').onclick=()=>{
+  if(raf){stop();return}
+  if(game)quit();
+  if(calm){things.forEach(t=>see(t,true));done();return}
+  $('scan').textContent='Stop scanning';
+  const order=[...things].sort((a,b)=>a.cx-b.cx), hold=voice?1900:950, glide=500; let start;
+  let from={cx:0,cy:300};
+  const step=ts=>{
+    start??=ts; const e=ts-start,i=Math.floor(e/(hold+glide));
+    if(i>=order.length){stop();done();return}
+    const a=i?order[i-1]:from,b=order[i],k=Math.min(1,(e%(hold+glide))/glide),s=k*k*(3-2*k);
+    move(a.cx+(b.cx-a.cx)*s,a.cy+(b.cy-a.cy)*s); if(k===1)see(b);
+    if(street.scrollWidth>street.clientWidth){const r=street.scrollWidth/1600;street.scrollLeft=+lens.getAttribute('cx')*r-street.clientWidth/2}
+    raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+};
+$('snd').onclick=e=>{voice=!voice;e.target.setAttribute('aria-pressed',voice);e.target.textContent=voice?'Turn voice off':'Turn voice on';if(voice)say(now?sentence(now):'Voice on.');else if('speechSynthesis'in window)speechSynthesis.cancel()};
+move(655,346);see(things[3],true);line.textContent="Person, straight ahead.";
+if(street.scrollWidth>street.clientWidth)street.scrollLeft=655*street.scrollWidth/1600-street.clientWidth/2;
+
+// label reading: 7 by 7 pieces, one character at a time
+const tiles=[];for(let r=0;r<7;r++)for(let c=0;c<7;c++)tiles.push(el('rect',{class:'tile',x:c*70,y:r*70,width:70,height:70},$('tiles')));
+const place='Navi Mumbai',date='July 2026';let timer;
+const light=(x,y)=>{const t=tiles[Math.floor(y/70)*7+Math.floor(x/70)];tiles.forEach(o=>o.classList.remove('at'));t.classList.add('at','seen')};
+$('read').onclick=()=>{
+  clearInterval(timer);tiles.forEach(t=>t.setAttribute('class','tile'));$('oplace').textContent=$('odate').textContent='';
+  if(calm){tiles.slice(29).forEach(t=>t.classList.add('seen'));$('oplace').textContent=place;$('odate').textContent=date;return}
+  let i=0;timer=setInterval(()=>{
+    if(i<place.length){light(126+i*16,385);$('oplace').textContent+=place[i]}
+    else if(i<place.length+date.length){const j=i-place.length;light(126+j*15,450);$('odate').textContent+=date[j]}
+    else{clearInterval(timer);tiles.forEach(t=>t.classList.remove('at'));$('read').textContent='Read it again'}
+    i++},140);
+};
+const pc=$('paper'),cx=pc.getContext('2d');let pen='#2b2f3a',last=null;
+cx.lineCap=cx.lineJoin='round';
+const at2=e=>{const b=pc.getBoundingClientRect();return[(e.clientX-b.left)*1200/b.width,(e.clientY-b.top)*760/b.height]};
+const stroke=e=>{const q=at2(e);cx.strokeStyle=pen;cx.lineWidth=e.pointerType==='pen'?4+e.pressure*14:9;cx.beginPath();cx.moveTo(...last);cx.lineTo(...q);cx.stroke();last=q};
+pc.addEventListener('pointerdown',e=>{pc.setPointerCapture(e.pointerId);last=at2(e);stroke(e)});
+pc.addEventListener('pointermove',e=>{if(last)(e.getCoalescedEvents?.()||[e]).forEach(stroke)});
+for(const n of['pointerup','pointercancel'])pc.addEventListener(n,()=>last=null);
+document.querySelectorAll('.pen').forEach(b=>b.onclick=()=>{pen=b.style.getPropertyValue('--c');document.querySelectorAll('.pen').forEach(o=>o.setAttribute('aria-pressed',o===b))});
+$('wipe').onclick=()=>cx.clearRect(0,0,1200,760);
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('saurabhpandey6775@gmail.com');b.textContent='Address copied'}catch{b.textContent='saurabhpandey6775@gmail.com'}};
+})();
+</script>
+</body>
+</html>
